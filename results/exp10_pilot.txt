@@ -1,0 +1,28 @@
+/root/relam/sims/ks.py:94: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.t = float(snap[self.N])
+/root/relam/sims/ks.py:95: ComplexWarning: Casting complex values to real discards the imaginary part
+  self.set_nu(float(snap[self.N + 1]))
+  seed 0 ep 0: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 0 ep 1: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 0 ep 2: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 0 ep 3: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 0 ep 4: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 1 ep 0: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 1 ep 1: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 1 ep 2: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 1 ep 3: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 1 ep 4: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 2 ep 0: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 2 ep 1: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 2 ep 2: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 2 ep 3: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 2 ep 4: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 3 ep 0: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 3 ep 1: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 3 ep 2: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 3 ep 3: E0=0.345 nu40=1 nu55=1 nu70=1
+  seed 3 ep 4: E0=0.345 nu40=1 nu55=1 nu70=1
+nu=40.0: success 1.00 (20/20)
+nu=55.0: success 1.00 (20/20)
+nu=70.0: success 1.00 (20/20)
+wrote /root/relam/results/exp10_pilot.json

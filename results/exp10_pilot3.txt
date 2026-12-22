@@ -1,0 +1,24 @@
+  seed 0 ep 0: E0=1.146 nu45=0 nu62=0 nu80=1
+  seed 0 ep 1: E0=0.765 nu45=0 nu62=0 nu80=1
+  seed 0 ep 2: E0=0.945 nu45=0 nu62=0 nu80=1
+  seed 0 ep 3: E0=0.775 nu45=0 nu62=0 nu80=1
+  seed 0 ep 4: E0=0.925 nu45=0 nu62=0 nu80=1
+  seed 1 ep 0: E0=0.828 nu45=0 nu62=0 nu80=1
+  seed 1 ep 1: E0=0.803 nu45=0 nu62=0 nu80=1
+  seed 1 ep 2: E0=0.721 nu45=0 nu62=0 nu80=1
+  seed 1 ep 3: E0=0.867 nu45=0 nu62=0 nu80=1
+  seed 1 ep 4: E0=0.750 nu45=0 nu62=0 nu80=1
+  seed 2 ep 0: E0=0.766 nu45=0 nu62=0 nu80=1
+  seed 2 ep 1: E0=1.329 nu45=0 nu62=0 nu80=1
+  seed 2 ep 2: E0=0.800 nu45=0 nu62=0 nu80=1
+  seed 2 ep 3: E0=1.317 nu45=0 nu62=0 nu80=1
+  seed 2 ep 4: E0=0.617 nu45=0 nu62=0 nu80=1
+  seed 3 ep 0: E0=0.813 nu45=0 nu62=0 nu80=1
+  seed 3 ep 1: E0=0.813 nu45=0 nu62=0 nu80=1
+  seed 3 ep 2: E0=0.813 nu45=0 nu62=0 nu80=1
+  seed 3 ep 3: E0=0.813 nu45=0 nu62=0 nu80=1
+  seed 3 ep 4: E0=0.813 nu45=0 nu62=0 nu80=1
+nu=45.0: success 0.00 (0/20)
+nu=62.0: success 0.00 (0/20)
+nu=80.0: success 1.00 (20/20)
+wrote /root/relam/results/exp10_pilot.json

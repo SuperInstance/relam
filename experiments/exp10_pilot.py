@@ -18,11 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sims.ks import KS  # noqa: E402
 
 L = 16 * np.pi
-ARMS = (70.0, 74.0, 78.0)
-DWELL = 400.0            # 1200t quenches are threshold-deterministic in nu
-                          # (pilot4: 66/70 fail, 74/80 succeed, all epochs);
-                          # at 400t collapse is arrested mid-flight and the
-                          # outcome should become state-sensitive
+ARMS = (74.0, 78.0, 82.0)
+DWELL = 400.0
 EP_EVERY = 3000.0
 N_EPOCHS_PER_SEED = 5
 SEEDS = (0, 1, 2, 3)
@@ -33,13 +30,14 @@ AMBIENT_NU = 1.0          # robust sustained turbulence at L=16pi; nu=4 with
                           # — pilot 1 caught this branch-selection artifact)
 
 
-def branch_success(ks: KS, nu: float, dwell: float) -> tuple[bool, float]:
+def branch_success(ks: KS, nu: float, dwell: float) -> tuple[bool, float, float]:
     snap = ks.snapshot()
     ks.set_nu(nu)
     ks.step(int(dwell / ks.h))
     succ = ks.energy() < 1e-4
+    e_end = ks.energy()
     ks.restore(snap)
-    return succ, ks.t
+    return succ, ks.t, e_end
 
 
 def main() -> None:
@@ -56,11 +54,12 @@ def main() -> None:
                 continue
             row = {"seed": seed, "epoch": ep, "E0": e0}
             for nu in ARMS:
-                succ, t_end = branch_success(ks, nu, DWELL)
+                succ, t_end, e_end = branch_success(ks, nu, DWELL)
                 row[f"succ_nu{int(nu)}"] = bool(succ)
+                row[f"Eend_nu{int(nu)}"] = e_end
             records.append(row)
             print(f"  seed {seed} ep {ep}: E0={e0:.3f} " +
-                  " ".join(f"nu{int(n)}={int(row[f'succ_nu{int(n)}'])}"
+                  " ".join(f"nu{int(n)}:Eend={row[f'Eend_nu{int(n)}']:.1e}"
                            for n in ARMS), flush=True)
     out = {"L": L, "ambient_nu": AMBIENT_NU, "dwell": DWELL, "arms": ARMS,
            "records": records}

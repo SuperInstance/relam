@@ -1,0 +1,24 @@
+  seed 0 ep 0: E0=1.146 nu74:Eend=6.8e-04 nu78:Eend=3.2e-04 nu82:Eend=1.5e-04
+  seed 0 ep 1: E0=0.765 nu74:Eend=8.7e-04 nu78:Eend=4.1e-04 nu82:Eend=1.9e-04
+  seed 0 ep 2: E0=0.945 nu74:Eend=2.8e-03 nu78:Eend=1.5e-03 nu82:Eend=7.5e-04
+  seed 0 ep 3: E0=0.775 nu74:Eend=5.6e-04 nu78:Eend=2.7e-04 nu82:Eend=1.2e-04
+  seed 0 ep 4: E0=0.925 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+  seed 1 ep 0: E0=0.828 nu74:Eend=1.3e-03 nu78:Eend=6.2e-04 nu82:Eend=2.9e-04
+  seed 1 ep 1: E0=0.803 nu74:Eend=1.8e-03 nu78:Eend=9.0e-04 nu82:Eend=4.4e-04
+  seed 1 ep 2: E0=0.721 nu74:Eend=1.7e-03 nu78:Eend=8.7e-04 nu82:Eend=4.3e-04
+  seed 1 ep 3: E0=0.867 nu74:Eend=3.0e-03 nu78:Eend=1.6e-03 nu82:Eend=8.4e-04
+  seed 1 ep 4: E0=0.750 nu74:Eend=1.9e-03 nu78:Eend=9.3e-04 nu82:Eend=4.5e-04
+  seed 2 ep 0: E0=0.766 nu74:Eend=1.8e-03 nu78:Eend=8.9e-04 nu82:Eend=4.3e-04
+  seed 2 ep 1: E0=1.329 nu74:Eend=1.1e-03 nu78:Eend=5.5e-04 nu82:Eend=2.6e-04
+  seed 2 ep 2: E0=0.800 nu74:Eend=2.1e-03 nu78:Eend=1.0e-03 nu82:Eend=5.1e-04
+  seed 2 ep 3: E0=1.317 nu74:Eend=8.0e-04 nu78:Eend=3.8e-04 nu82:Eend=1.8e-04
+  seed 2 ep 4: E0=0.617 nu74:Eend=2.7e-03 nu78:Eend=1.4e-03 nu82:Eend=7.2e-04
+  seed 3 ep 0: E0=0.813 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+  seed 3 ep 1: E0=0.813 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+  seed 3 ep 2: E0=0.813 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+  seed 3 ep 3: E0=0.813 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+  seed 3 ep 4: E0=0.813 nu74:Eend=3.9e-03 nu78:Eend=2.2e-03 nu82:Eend=1.2e-03
+nu=74.0: success 0.00 (0/20)
+nu=78.0: success 0.00 (0/20)
+nu=82.0: success 0.00 (0/20)
+wrote /root/relam/results/exp10_pilot.json
