@@ -90,6 +90,16 @@ what falls out when you take it seriously.
 
 ## 4. Failure modes we are watching
 
+- **exp09 first pass came back ~0 bits/use at DT=20t — physics, not a bug.**
+  Diagnostic on the estimated tensor: H(Y|s,x) ≈ max entropy, command
+  influence ≈ 0.1 bits/use. At fast iid command rates the next state is
+  carried by the state's own momentum; the channel is state-dominated and
+  ~unsteerable within one dwell. Corollary: the usable channel lives at
+  slow command rates — exactly where the hysteresis memory (exp04) resides.
+  exp09b measures C(DT) as a rate sweep (DT ∈ {25,100,400}t). Claim
+  refined: the memory lift C_k2−C_k1 should appear only where branch state
+  survives the dwell. The rate-capacity tradeoff itself is a new object.
+
 - State quantization is a modeling choice: results must survive a
   coarse/fine re-binning (6×3 vs 4×2) — report both before claiming W2.
 - The k=2 policy class is a lower bound on true FSC capacity (which needs
