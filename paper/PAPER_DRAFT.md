@@ -1,0 +1,108 @@
+# The Relaminarization Channel: memory capacity and pointwise information cascades in the laminar–turbulent transition
+
+Casey Digennaro, SuperInstance
+Working draft 2026-12-23 — numbers filled as experiments land; pending slots marked ⟳.
+
+## Abstract
+
+Information-measure tooling now covers stationary entropy, mutual
+information, and transfer entropy at production quality — including the
+authors' own crates cited in recent benchmark work, which were set aside as
+single-purpose. What the tooling does not cover is a *channel*: a system
+whose dynamics under a control input constitute a finite-state communication
+channel with input-dependent memory. The laminar↔turbulent transition of
+Kuramoto–Sivashinsky flow is exactly such a channel: viscosity commands are
+the input, the energy-bearing state is induced by input history (we measure
+sign-crossing hysteresis), and relaminarization is the reverse half of the
+channel that no benchmark times. We build the empirical induced finite-state
+channel from controlled trajectories and compute its achievable-rate ladder:
+history-blind policies versus state-conditioned policies versus a
+state-permuted null. The lift between rungs prices the transition's memory
+in bits — a quantity absent from every cited tool. Complementing the
+ensemble view, we resolve individual relaminarization events with pointwise
+transfer entropy and map where predictability collapses first in (mode,
+time). The program's aim: make "relaminarization as an information channel"
+a measurable object, and show the measurable object has memory worth paying
+for.
+
+## 1. Position: past the toolkit horizon
+
+[infomeasure-rs] and its Python parent implement H, MI, CMI, TE, KLD, JSD
+(discrete / ordinal / kNN / kernel), Rényi–Tsallis by nearest neighbour,
+IAAFT testing. Transfer entropy in fluids to date quantifies causal
+structure *within* steady turbulence [Ling 2024, Lozano-Durán 2022].
+Relaminarization appears in the fluids literature as a stability-parameter
+or heat-transfer problem [Maejima & Kawai 2026, Li et al. 2025].
+Finite-state channel capacity is textbook [Goldsmith–Varaiya 1996;
+Chen–Berger 2005; Huleihel 2021] but has never been instantiated from flow
+data. The intersection — an empirical, input-controlled, memory-bearing
+transition channel — is empty. That emptiness is the contribution surface.
+
+## 2. System and estimators
+
+1-D Kuramoto–Sivashinsky, L ∈ [4π, 64π], ETDRK4, N = 256 at L = 16π,
+dealiased, Δt = 0.1, validated against RK4 (exp00). Ordinal and Shannon
+estimators per docs/WHITESPACE.md; quantile binning disclosed as the
+capacity-achieving choice (fixed-width collapses turbulent mass).
+
+## 3. Established results (night 1–2)
+
+- H1: regime separation robust across seeds (all 8 cells ΔH ≥ 0.62 bits).
+- H2: the collapse arrow is projection-dependent — flat by |dTE|,
+  growing by significance with chaos.
+- H4: sign-crossing hysteresis — E(ν) up/down branches differ across the
+  overlap and *cross sign*; rate-dependent. The transition retains history.
+  ⟳ ramp-rate × hold study confirms.
+- H5: channel proxy capacity peaks at the transition boundary
+  (C(8π) = 1.74 bits; 4π/16π ≈ 0.03/0.08). Robust to seeds.
+- H6: participation-curvature spectrum peaks at 8π.
+- Shell structure: dTE during decay rides low shells; |dTE| ≈ 1.0 against a
+  laminar floor (spontaneous-fluctuation TE ≈ 0), so the shell reading is
+  about *which modes carry the collapse*, not magnitude inflation.
+
+## 4. New: the memory channel (exp09) ⟳
+
+Empirical channel: s = (E-bin, Ė-bin) (6×3), input ν-ladder (7 commands),
+output next state, 20t per use, 16 seeds. Achievable rates:
+
+| Policy class | Rate (bits/use) |
+|---|---|
+| C₁ history-blind | ⟳ |
+| C₂ state-conditioned | ⟳ |
+| C₂, state-permuted null | ⟳ |
+| memory lift C₂ − C₁ | ⟳ |
+| structure lift C₂ − null | ⟳ |
+
+Interpretation (pending numbers): a positive memory lift is the bit-price of
+the hysteresis measured in §3; a positive structure lift says the
+state-conditional transition tensor itself carries the capacity, not merely
+the input-output marginals.
+
+## 5. New: pointwise cascade through decay events (exp06 → exp10) ⟳
+
+exp06 hunts *spontaneous* relaminarizations in the transient-chaos window
+near onset (L ∈ [3π, 5.5π], no quench; turbulence onset E > 0.1 gated,
+decay to E < 1e-4, t_cap = 20000). The 6π–8π band was checked separately
+and is a clean negative (sustained chaos, all runs censored). exp10 will
+take each caught event, compute pointwise dTE on the (mode, time) grid,
+and render the cascade: the moving front where local predictability dies.
+Claim under test (W3, HORIZON.md): the cascade enters at low shells and
+the laminar floor absorbs last.
+
+## 6. Limits
+
+Quantization is modeling; we re-bin before strong claims. C₂ is a lower
+bound on true induced-FSC capacity (belief-state DP is future work). Event
+statistics may be shape-level if n < 30.
+
+## References
+
+[infomeasure-rs] Büth, arXiv:2610.27951v1 (2026).
+[Ling 2024] J. Phys.: Conf. Ser. 2753 012016.
+[Lozano-Durán 2022] Phys. Rev. Research 4, 023195.
+[Maejima & Kawai 2026] TSFP-14, Heidelberg.
+[Li et al. 2025] Appl. Therm. Eng. 126380.
+[Goldsmith–Varaiya 1996] IEEE TIT 42(3).
+[Chen–Berger 2005] IEEE TIT 51(3).
+[Huleihel 2021] IEEE TIT 67(9).
+[Paluš 2024] Rényi transfer of extreme events.

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# relam-forecast — turn the transition channel into a live instrument.
+#   fit    estimate P(y|x,s) + capacity policy from controlled trajectories
+#   watch  live KS drive (or --csv replay) with collapse probability + best command
+exec python3 "$(dirname "$0")/../relam/forecast.py" "$@"
