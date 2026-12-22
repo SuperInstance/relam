@@ -42,8 +42,23 @@ def instrument_event(series: np.ndarray, w: int = 120, stride: int = 10) -> list
 
 def main() -> None:
     results = []
+    # checkpoint per run + resume across restarts: a SIGKILL must not eat
+    # hours of hunt (learned 2026-12-23 when the first relaunch died at
+    # ~30 min having recorded nothing)
+    jsonl = Path(__file__).resolve().parent.parent / "results" / "exp06_decay_events.jsonl"
+    jsonl.parent.mkdir(parents=True, exist_ok=True)
+    done = set()
+    if jsonl.exists():
+        for line in jsonl.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                results.append(r)
+                done.add((round(float(r["L_over_pi"]), 6), int(r["seed"])))
+        print(f"resuming: {len(done)} runs already on disk", flush=True)
     for L in LS:
         for seed in SEEDS:
+            if (round(float(L / np.pi), 6), seed) in done:
+                continue
             ks = KS(L=L, N=256, h=0.1, seed=seed)
             rng = np.random.default_rng(1000 + seed)
             ks.v = np.fft.fft(1e-5 * rng.standard_normal(256))
@@ -86,6 +101,8 @@ def main() -> None:
                 rec["dTE_tail"] = instrument_event(np.asarray(tail), w=120, stride=10)
                 rec["tail_len"] = len(tail)
             results.append(rec)
+            with open(jsonl, "a") as fh:
+                fh.write(json.dumps(rec, default=float) + "\n")
             print(
                 f"L={L/np.pi:.1f}pi seed={seed} turb={was_turb} "
                 f"onset={t_onset} dead={t_dead} life={rec['lifetime']}",
