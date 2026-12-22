@@ -1,32 +1,152 @@
 {
   "L6pi": [
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998
+    {
+      "seed": 0,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 1,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 2,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 3,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 4,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 5,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 6,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 7,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    }
   ],
   "L7pi": [
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998
+    {
+      "seed": 0,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 1,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 2,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 3,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 4,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 5,
+      "turb_onset": 79.99999999999973,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 6,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 7,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    }
   ],
   "L8pi": [
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998,
-    9.99999999999998
+    {
+      "seed": 0,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 1,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 2,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 3,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 4,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 5,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 6,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    },
+    {
+      "seed": 7,
+      "turb_onset": 70.0000000000003,
+      "lifetime_from_onset": null,
+      "censored": true
+    }
   ]
 }
