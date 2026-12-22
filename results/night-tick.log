@@ -1,0 +1,48 @@
+=== night tick 2026-12-22T18:44:52+08:00 ===
+--- multiseed 2026-12-22T18:44:52+08:00 ---
+done s11_L4pi
+done s11_L8pi
+done s11_L16pi
+done s11_L32pi
+done s23_L4pi
+done s23_L8pi
+done s23_L16pi
+done s23_L32pi
+done s42_L4pi
+done s42_L8pi
+done s42_L16pi
+done s42_L32pi
+OK multiseed
+--- ramprate 2026-12-22T18:45:18+08:00 ---
+done hold 10.0
+done hold 200.0
+OK ramprate
+--- transient 2026-12-22T18:45:33+08:00 ---
+L=6.0pi seed=0 life=10
+L=6.0pi seed=1 life=10
+L=6.0pi seed=2 life=10
+L=6.0pi seed=3 life=10
+L=6.0pi seed=4 life=10
+L=6.0pi seed=5 life=10
+L=6.0pi seed=6 life=10
+L=6.0pi seed=7 life=10
+L=7.0pi seed=0 life=10
+L=7.0pi seed=1 life=10
+L=7.0pi seed=2 life=10
+L=7.0pi seed=3 life=10
+L=7.0pi seed=4 life=10
+L=7.0pi seed=5 life=10
+L=7.0pi seed=6 life=10
+L=7.0pi seed=7 life=10
+L=8.0pi seed=0 life=10
+L=8.0pi seed=1 life=10
+L=8.0pi seed=2 life=10
+L=8.0pi seed=3 life=10
+L=8.0pi seed=4 life=10
+L=8.0pi seed=5 life=10
+L=8.0pi seed=6 life=10
+L=8.0pi seed=7 life=10
+OK transient
+--- figure 2026-12-22T18:45:35+08:00 ---
+figure written
+OK figure
