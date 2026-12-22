@@ -97,7 +97,41 @@ and render the cascade: the moving front where local predictability dies.
 Claim under test (W3, HORIZON.md): the cascade enters at low shells and
 the laminar floor absorbs last.
 
-## 6. Limits
+## 6. New: pricing one bit of history (exp10a)
+
+The MI ladder's burial left the memory question to a payoff design, and
+the payoff design pays. Stratified randomized branch experiment: 8 seeds ×
+16 epochs of sustained turbulence (ambient ν = 1, L = 16π), each epoch
+snapshotted and branched under the marginal quench (ν = 78, dwell 400t;
+committed-collapse outcome E < 1e-3). The instrument is the energy-curvature
+bit sign(Ė_now − Ė_prev) — the second step of energy history, beyond the
+(E, Ė) the channel state already carries.
+
+| curvature bit | collapses | rate | Wilson CI |
+|---|---|---|---|
+| decelerating (0) | 7/61 | 11.5% | [5.7%, 21.8%] |
+| accelerating (1) | 1/67 | 1.5% | [0.3%, 8.0%] |
+
+Fisher two-sided p = 0.027; Mantel–Haenszel OR = 0.117; decision value
+**−3.1 bits** (log2 OR). The bit's value is negative — it is worth most as a
+warning: quench into a rising energy edge and the same command fails
+eight times more often. History, priced in the only currency a transition
+channel spends.
+
+Honest limits: the (E-bin × Ė-bin) factorial collapsed onto a single
+turbulent stratum (bin 4, near-stationary Ė) — the comparison is within the
+turbulent band, not across regimes; the arm proved more marginal than the
+pilots indicated (6.25% overall success); and the curvature bit was selected
+after two instruments died in design (a history bit constant at turbulent
+ambient; a bistable band that is not noise-episodic — both reported in
+HORIZON.md). Decision value here means value for *this* command, *this*
+outcome, *this* regime.
+
+The finding motivates the paper's framing directly: if one bit of history
+moves command success eightfold at the marginal edge, then the induced
+channel's memory is not a nuisance parameter — it is the payload.
+
+## 7. Limits
 
 Quantization is modeling; we re-bin before strong claims. C₂ is a lower
 bound on true induced-FSC capacity (belief-state DP is future work). Event
