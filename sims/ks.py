@@ -85,6 +85,19 @@ class KS:
             self.v[self.N // 2] = 0.0  # keep Nyquist real-mode clean
         self.v *= self.keep  # 2/3 truncation of the solution itself
 
+    def snapshot(self) -> np.ndarray:
+        """Full state copy (v + t + nu) for branch-restore experiments."""
+        snap = np.empty(self.N + 2, dtype=complex)
+        snap[: self.N] = self.v
+        snap[self.N] = self.t
+        snap[self.N + 1] = self.nu
+        return snap
+
+    def restore(self, snap: np.ndarray) -> None:
+        self.v = snap[: self.N].copy()
+        self.t = float(np.real(snap[self.N]))
+        self.set_nu(float(np.real(snap[self.N + 1])))
+
     def u(self) -> np.ndarray:
         return np.fft.ifft(self.v).real
 
