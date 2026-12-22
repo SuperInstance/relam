@@ -1,17 +1,22 @@
-"""exp10a — the payoff RCT: pricing one observable bit of history.
+"""exp10a — the payoff RCT: pricing the second step of energy history.
 
-Question (W7, after the MI-ladder burial): does one extra observable of
-history — the previous epoch's energy split bit — predict success of the
-marginal quench command from matched (E, dE) states?
+Question (W7, after the MI-ladder burial): does one more step of energy
+history — the sign of the energy curvature ddE, beyond the (E, dE) the
+channel state already carries — predict success of the marginal quench?
 
-Design: stratified randomized branch experiment. From long turbulent
-trajectories (ambient nu=1, L=16pi) we snapshot epochs and branch each
-into the marginal quench command (NU_STAR, dwell 1200t; pinned by
-exp10_pilot4). Randomization = which turbulent microstate the epoch
-draws. Strata = (E-bin x dE-bin); within strata, success rate is compared
-across the E_prev bit. Pooled effect = Mantel-Haenszel odds ratio, also
-reported in bits (log2 OR) — the price of one observable history bit in
-the only currency a transition channel spends.
+Instrument history (two design burials caught pre-flight, HORIZON.md):
+1. prev_bit = E_prev > 1e-2 is CONSTANT at turbulent ambient (E >> 1e-2
+   always) — degenerate. The bistable band is not episodic either
+   (exp10_regime_probe: no branch switching at 1e-2 noise over 60000t).
+2. The curvature bit sign(ddE) varies at turbulent ambient and is exactly
+   "the second step of history" the exp09 ladder tried to price.
+
+Design: stratified randomized branch experiment. Long turbulent
+trajectories (ambient nu=1, L=16pi), epochs every 4000t, each branched
+into the marginal quench (NU_STAR=78, dwell 400t — straddles the
+committed-collapse threshold E<1e-3 per pilot6). Strata = (E-bin x
+dE-bin); within strata, success rate across the curvature bit. Pooled
+effect = Mantel-Haenszel odds ratio, reported in bits (log2 OR).
 
 Unlike the conditional-MI ladder (non-positive by theorem), a payoff lift
 CAN be positive: POMDP value-of-information >= 0, strict when the bit
@@ -33,8 +38,10 @@ from sims.ks import KS  # noqa: E402
 
 L = 16 * np.pi
 AMBIENT_NU = 1.0
-NU_STAR = 70.0           # pinned by exp10_pilot4; edit if pilot4 says otherwise
-DWELL = 1200.0
+NU_STAR = 78.0          # pilot6: E_end straddles 1e-3 at dwell 400 (marginal)
+DWELL = 400.0
+SUCCESS_E = 1e-3        # committed-collapse threshold (E<1e-4 never reached
+                        # at dwell 400 even at nu=82 — pilot5)
 WARMUP = 3000.0
 EP_EVERY = 4000.0
 EPOCHS_PER_SEED = 16
@@ -54,7 +61,7 @@ def branch(ks: KS, nu: float, dwell: float) -> dict:
         ks.step(100)
         e = ks.energy()
         e_end = e
-        if not crossed and e < 1e-4:
+        if not crossed and e < SUCCESS_E:
             crossed, t_cross = True, ks.t - t0
     ks.restore(snap)
     return {"success": crossed, "t_cross": t_cross, "E_end": e_end}
@@ -99,19 +106,22 @@ def main() -> None:
         kept = 0
         while kept < EPOCHS_PER_SEED:
             ks.step(int(EP_EVERY / ks.h))
-            e_hist = e_hist[-2:] + [ks.energy()]
-            if len(e_hist) < 3:
+            e_hist = (e_hist[-3:] if len(e_hist) >= 3 else e_hist) + [ks.energy()]
+            if len(e_hist) < 4:
                 continue
-            em2, em1 = e_hist[-3], e_hist[-2]
-            if em1 < 0.1:
+            em3, em2, em1 = e_hist[-4], e_hist[-3], e_hist[-2]
+            e_now = e_hist[-1]
+            if e_now < 0.1:
                 continue
-            e_bin = int(np.searchsorted(E_EDGES, em1))
-            d_bin = int(np.searchsorted(D_EDGES, (em1 - em2) / EP_EVERY))
-            prev_bit = 1 if em2 > EP_SPLIT else 0
+            e_bin = int(np.searchsorted(E_EDGES, e_now))
+            d_now = (e_now - em1) / EP_EVERY
+            d_prev = (em1 - em2) / EP_EVERY
+            d_bin = int(np.searchsorted(D_EDGES, d_now))
+            curv_bit = 1 if d_now > d_prev else 0
             r = branch(ks, NU_STAR, DWELL)
-            records.append({"seed": seed, "epoch": kept, "E0": em1,
-                            "e_bin": e_bin, "d_bin": d_bin, "prev_bit": prev_bit,
-                            **r})
+            records.append({"seed": seed, "epoch": kept, "E0": e_now,
+                            "e_bin": e_bin, "d_bin": d_bin,
+                            "curv_bit": curv_bit, **r})
             kept += 1
         print(f"seed {seed} done ({kept} epochs)", flush=True)
 
@@ -121,22 +131,25 @@ def main() -> None:
     tables, table_rows = [], []
     for k in sorted(strata):
         rs = strata[k]
-        a = sum(1 for r in rs if r["prev_bit"] == 1 and r["success"])
-        b = sum(1 for r in rs if r["prev_bit"] == 1 and not r["success"])
-        c = sum(1 for r in rs if r["prev_bit"] == 0 and r["success"])
-        d = sum(1 for r in rs if r["prev_bit"] == 0 and not r["success"])
+        a = sum(1 for r in rs if r["curv_bit"] == 1 and r["success"])
+        b = sum(1 for r in rs if r["curv_bit"] == 1 and not r["success"])
+        c = sum(1 for r in rs if r["curv_bit"] == 0 and r["success"])
+        d = sum(1 for r in rs if r["curv_bit"] == 0 and not r["success"])
         if a + b + c + d < 8:
             continue
         p = fisher_exact_two_sided(a, b, c, d)
         tables.append((a, b, c, d))
         table_rows.append({"stratum": k, "a": a, "b": b, "c": c, "d": d,
                            "fisher_p": p,
-                           "p_succ_bit1": a / (a + b), "p_succ_bit0": c / (c + d)})
+                           "p_succ_curv1": a / (a + b),
+                           "p_succ_curv0": c / (c + d)})
     or_mh = mh_odds_ratio(tables)
     bits = math.log2(or_mh) if or_mh > 0 and np.isfinite(or_mh) else None
     n_succ = sum(r["success"] for r in records)
     out = {"L": L, "ambient_nu": AMBIENT_NU, "nu_star": NU_STAR,
-           "dwell": DWELL, "epochs": len(records),
+           "dwell": DWELL, "success_E": SUCCESS_E,
+           "instrument": "curv_bit = 1[dE_now > dE_prev] (2nd history step)",
+           "epochs": len(records),
            "overall_success": n_succ / max(len(records), 1),
            "stratum_tables": table_rows,
            "OR_MH": or_mh, "lift_bits_log2OR": bits,
@@ -146,8 +159,8 @@ def main() -> None:
     print(f"epochs={len(records)} overall success={n_succ}/{len(records)}")
     print(f"OR_MH={or_mh:.3f} lift={bits if bits is None else round(bits, 3)} bits")
     for t in table_rows:
-        print(f"  stratum {t['stratum']}: p1={t['p_succ_bit1']:.2f} "
-              f"p0={t['p_succ_bit0']:.2f} fisher p={t['fisher_p']:.3f}")
+        print(f"  stratum {t['stratum']}: p_curv1={t['p_succ_curv1']:.2f} "
+              f"p_curv0={t['p_succ_curv0']:.2f} fisher p={t['fisher_p']:.3f}")
     print(f"wrote {dest}")
 
 
