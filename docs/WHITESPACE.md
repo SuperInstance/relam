@@ -6,11 +6,11 @@
    quench-decay. The idea doc's real target — pipe-puff style decay
    inside a linearly-stable flow — needs a bistable system. Options:
    2D plane Couette at minimal resolution; a Galerkin shell model with
-   tuned bistability; or the L=22 "snake" regime of KS which shows
-   extremely long chaotic transients (transient chaos IS a decay event
-   factory). Cheap first step: hunt transient lifetimes at L ≈ 6π–8π
-   from tiny perturbations of the laminar state — those ARE
-   relaminarization events, no quench needed.
+   tuned bistability. **Update 2026-12-22 night: the transient-chaos
+   factory at L=6π–8π is a clean negative** — all 24 runs (3 L × 8
+   seeds) reach turbulence (onset 70–80t) and NONE decay within 8000t.
+   Sustained chaos there; decay events must come from quench (exp03) or
+   from hunting much nearer onset (L ≈ 2π–4π, long-transient regime).
 2. **Projection fragility.** exp03 shows single probes lose the arrow
    within ~10t of the quench. Does a multivariate TE (whole-field
    ordinal patterns, or TE between Fourier shells) keep a clean signal
