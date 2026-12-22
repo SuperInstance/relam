@@ -642,3 +642,85 @@ OK exp08b
 --- figures 2026-12-23T06:32:25+08:00 ---
 figures: ['fig_arrow_of_time.png', 'fig_capacity.png', 'fig_entropy_space.png', 'fig_entropy_time.png', 'fig_hysteresis.png', 'fig_qspectrum.png', 'fig_shell_te.png']
 OK figures
+committed 82b3bba
+pushed 82b3bba
+=== tick complete 2026-12-23T06:32:34+08:00 ===
+=== night tick 2026-12-23T07:17:10+08:00 ===
+--- multiseed 2026-12-23T07:17:10+08:00 ---
+done s11_L4pi
+done s11_L8pi
+done s11_L16pi
+done s11_L32pi
+done s23_L4pi
+done s23_L8pi
+done s23_L16pi
+done s23_L32pi
+done s42_L4pi
+done s42_L8pi
+done s42_L16pi
+done s42_L32pi
+OK multiseed
+--- ramprate 2026-12-23T07:17:37+08:00 ---
+done hold 10.0
+done hold 200.0
+OK ramprate
+--- transient 2026-12-23T07:17:49+08:00 ---
+L=6.0pi seed=0 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=1 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=2 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=3 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=4 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=5 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=6 onset=70.0000000000003 dead=None censored=True
+L=6.0pi seed=7 onset=70.0000000000003 dead=None censored=True
+L=7.0pi seed=0 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=1 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=2 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=3 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=4 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=5 onset=79.99999999999973 dead=None censored=True
+L=7.0pi seed=6 onset=70.0000000000003 dead=None censored=True
+L=7.0pi seed=7 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=0 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=1 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=2 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=3 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=4 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=5 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=6 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=7 onset=70.0000000000003 dead=None censored=True
+OK transient
+--- figure 2026-12-23T07:30:54+08:00 ---
+figure written
+OK figure
+--- exp05 2026-12-23T07:30:56+08:00 ---
+L4pi {'L': 12.5664, 'cap_tau1': 0.4698, 'cap_tau5': 0.5331, 'cap_tau20': 0.7172, 'cap_shuffled': 0.0334}
+L6pi {'L': 18.8496, 'cap_tau1': 1.3367, 'cap_tau5': 1.0779, 'cap_tau20': 0.9966, 'cap_shuffled': 0.2266}
+L8pi {'L': 25.1327, 'cap_tau1': 1.7369, 'cap_tau5': 0.6989, 'cap_tau20': 1.0122, 'cap_shuffled': 0.1569}
+L12pi {'L': 37.6991, 'cap_tau1': 0.1069, 'cap_tau5': 0.1044, 'cap_tau20': 0.0565, 'cap_shuffled': 0.0664}
+L16pi {'L': 50.2655, 'cap_tau1': 0.045, 'cap_tau5': 0.0563, 'cap_tau20': 0.0785, 'cap_shuffled': 0.0055}
+L32pi {'L': 100.531, 'cap_tau1': 0.0273, 'cap_tau5': 0.1102, 'cap_tau20': 0.0134, 'cap_shuffled': 0.0085}
+wrote /root/relam/results/exp05_capacity.json
+OK exp05
+--- exp07 2026-12-23T07:31:05+08:00 ---
+L4pi slopes: renyi_t=-0.2279 tsallis_t=-1.1629 renyi_s=-0.2474 tsallis_s=-1.1626
+L6pi slopes: renyi_t=-1.1371 tsallis_t=-0.9708 renyi_s=-0.3971 tsallis_s=-1.3952
+L8pi slopes: renyi_t=-1.2242 tsallis_t=-1.5723 renyi_s=-0.5442 tsallis_s=-1.3227
+L12pi slopes: renyi_t=-0.5921 tsallis_t=-1.6500 renyi_s=-0.1244 tsallis_s=-0.9200
+L16pi slopes: renyi_t=-0.4550 tsallis_t=-1.3904 renyi_s=-0.4715 tsallis_s=-1.3952
+L32pi slopes: renyi_t=-0.6203 tsallis_t=-1.6152 renyi_s=-0.2169 tsallis_s=-1.1590
+wrote /root/relam/results/exp07_qspectrum.json
+OK exp07
+--- exp08 2026-12-23T07:31:16+08:00 ---
+nu=80.0: dTE_low (0.0, 0.0) dTE_mid (-0.984, 0.0) dTE_high (-1.041, -0.841) TE_l2h (0.0, 0.0) TE_h2l (0.0, 0.0)
+nu=40.0: dTE_low (-0.049, 0.0) dTE_mid (-0.085, 0.0) dTE_high (-1.087, -0.813) TE_l2h (0.0, 0.099) TE_h2l (0.0, 0.015)
+wrote /root/relam/results/exp08_shell_te.json
+OK exp08
+--- exp08b 2026-12-23T07:31:33+08:00 ---
+laminar-control: E_final=2.31e-08 dTE_high min=-1.055 max=-0.861 dTE_low min=0.000
+turbulent-baseline: E_final=0.735 dTE_high min=-0.713 max=-0.456 dTE_low min=-0.474
+wrote /root/relam/results/exp08b_laminar_control.json
+OK exp08b
+--- figures 2026-12-23T07:31:45+08:00 ---
+figures: ['fig_arrow_of_time.png', 'fig_capacity.png', 'fig_entropy_space.png', 'fig_entropy_time.png', 'fig_hysteresis.png', 'fig_qspectrum.png', 'fig_shell_te.png']
+OK figures
