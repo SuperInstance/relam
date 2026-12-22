@@ -48,7 +48,9 @@ def main() -> None:
             rng = np.random.default_rng(1000 + seed)
             ks.v = np.fft.fft(1e-5 * rng.standard_normal(256))
             ks.v[0] = 0.0
-            was_turb, t_onset, t_dead = False, None, None
+            was_turb, t_onset = False, None
+            t_dead, tail = None, None
+            warned = False
             e_trace = []
             while ks.t < T_CAP:
                 ks.step(int(10 / ks.h))
@@ -56,6 +58,18 @@ def main() -> None:
                 e_trace.append((ks.t, e))
                 if (not was_turb) and e > 0.1:
                     was_turb, t_onset = True, ks.t
+                # warning: turbulence is draining — switch to dense
+                # sampling and catch the arrow through the real event
+                if was_turb and (not warned) and e < 0.05:
+                    warned = True
+                    tail = []
+                    for _ in range(int(400 / 0.5)):  # 400t at 0.5t cadence
+                        ks.step(int(0.5 / ks.h))
+                        tail.append(float(ks.u()[ks.N // 4]))
+                        if ks.energy() < 1e-4:
+                            break
+                    t_dead = ks.t
+                    break
                 if was_turb and e < 1e-4:
                     t_dead = ks.t
                     break
@@ -68,15 +82,9 @@ def main() -> None:
                 "lifetime": (t_dead - t_onset) if (t_dead and t_onset) else None,
                 "censored": t_dead is None,
             }
-            if t_dead is not None:
-                # instrument the last ~400t before death: sample the probe
-                # densely on the tail by replaying is impossible (already
-                # integrated) — instead use the stored coarse trace is too
-                # sparse; re-derive from final state is gone. So: instrument
-                # by re-running is expensive; instead record the energy tail
-                # and compute dTE on the probe from the last 400t via a
-                # local re-integration: we saved nothing, so record trace.
-                rec["E_tail"] = [(round(t, 1), round(e, 6)) for t, e in e_trace[-60:]]
+            if tail is not None and len(tail) > 200:
+                rec["dTE_tail"] = instrument_event(np.asarray(tail), w=120, stride=10)
+                rec["tail_len"] = len(tail)
             results.append(rec)
             print(
                 f"L={L/np.pi:.1f}pi seed={seed} turb={was_turb} "

@@ -30,7 +30,18 @@ turbulent→laminar direction is not. This repo builds the instruments:
 | dTE magnitude peaks at the transition boundary (L≈8π) | **falsified as stated** — dTE is flat ≈ −0.43 across L, but its *significance* grows with chaos (z: −5 → −36 → −116 → −107) |
 | Entropy measures differentiate regimes | supported (exp01 separates L4π…L32π after fixing a binning flaw that pinned every regime at max entropy) |
 | Relaminarization carries an information signature | supported, qualified — the quench event shows dTE ≈ −0.05…−0.13 for the first ~6–10 time units on a single probe, then collapses; partially-quenched (marginally unstable) runs sustain the arrow 3× longer |
-| The transition has a measurable memory gap | supported — exp04 E(ν) up/down branches differ across the whole overlap and *cross sign* (rate-dependent hysteresis; 50t holds are not equilibrium) |
+| The transition has a measurable memory gap | supported — exp04 E(ν) up/down branches differ across the whole overlap and *cross sign* (rate-dependent hysteresis; 50t holds are not equilibrium; 200t holds still show +0.32 at ν=1) |
+
+## Second pass (2026-12-23, multiseed + new experiments)
+
+| Claim | Status |
+|---|---|
+| H2 flatness is seed-robust | confirmed — dTE means −0.41…−0.44, sd ≤ 0.025 across seeds 11/23/42 (exp01 multiseed) |
+| H5: cross-domain channel capacity peaks at the boundary | **supported** — capacity(τ=1) = 1.74 bits at L=8π vs 0.05 at 16π, 65× the shuffled null (exp05) |
+| H6: Rényi q-curvature peaks at the boundary (intermittency marker) | **supported** — \|dH/dq\| at q=1 on time increments: 1.22 at 8π vs 0.23–0.62 elsewhere (exp07); consistent with the overnight L=8π low-entropy marker |
+| Spontaneous decay (transient chaos) at L=6π–8π | **clean negative** — 24/24 runs (8 seeds × 3 sizes) reach turbulence and none decay within t=8000 (exp03, onset-gated metric) |
+| Shell-resolved arrow through the quench | mixed, honest — high-\|k\| dTE snaps to a **laminar artifact floor** within ~30t (control exp08b: the floor is present with NO event, E=2e-8); low-\|k\| fades from −0.47 (turbulent) to 0 over O(100t); partial quench leaves a small real low-shell residual |
+| Near-onset spontaneous decay (L=3π–5.5π) | running (exp06) — the no-quench relaminarization event hunt |
 
 ## Honest-ledger caveats (read before citing anything)
 

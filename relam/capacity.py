@@ -12,14 +12,33 @@ import numpy as np
 
 
 def channel_matrix(x, y, bins=8) -> np.ndarray:
+    """P(y|x) as a row-normalized matrix.
+
+    If x,y are integer symbol sequences with <= bins distinct values, use
+    them directly (caller's coarse-graining is authoritative). Otherwise
+    fall back to fixed-width robust bins (quantile binning is banned for
+    tail-sensitive work — see docs/WHITESPACE.md).
+    """
     xs = np.asarray(x).ravel()
     ys = np.asarray(y).ravel()
-    qsx = np.quantile(xs, np.linspace(0, 1, bins + 1)); qsx[0], qsx[-1] = -np.inf, np.inf
-    qsy = np.quantile(ys, np.linspace(0, 1, bins + 1)); qsy[0], qsy[-1] = -np.inf, np.inf
-    ex, ey = np.unique(qsx), np.unique(qsy)
-    if len(ex) < 3 or len(ey) < 3:
-        return np.eye(2)
-    xi = np.digitize(xs, ex[1:-1]); yi = np.digitize(ys, ey[1:-1])
+    ux = np.unique(xs)
+    uy = np.unique(ys)
+    if len(ux) <= bins and np.issubdtype(xs.dtype, np.integer) and len(uy) <= bins:
+        ix = {v: i for i, v in enumerate(ux)}
+        iy = {v: i for i, v in enumerate(uy)}
+        P = np.zeros((len(ux), len(uy)))
+        for a, b in zip(xs, ys):
+            P[ix[a], iy[b]] += 1.0
+        P /= P.sum(axis=1, keepdims=True) + 1e-300
+        return P
+    medx, madx = np.median(xs), np.median(np.abs(xs - np.median(xs))) * 1.4826
+    medy, mady = np.median(ys), np.median(np.abs(ys - np.median(ys))) * 1.4826
+    hx = 5.0 * (madx if madx > 0 else (xs.std() or 1.0))
+    hy = 5.0 * (mady if mady > 0 else (ys.std() or 1.0))
+    ex = np.linspace(medx - hx, medx + hx, bins + 1)
+    ey = np.linspace(medy - hy, medy + hy, bins + 1)
+    xi = np.clip(np.searchsorted(ex, xs) - 1, 0, bins - 1)
+    yi = np.clip(np.searchsorted(ey, ys) - 1, 0, bins - 1)
     P = np.zeros((bins, bins))
     for a, b in zip(xi, yi):
         P[a, b] += 1.0

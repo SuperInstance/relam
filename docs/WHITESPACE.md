@@ -53,3 +53,18 @@
   nonstationary windows. Treat as existence proof, not magnitude.
 - exp04 gap: 50t holds. Slower ramps shrink it; the sign-crossing shape
   should survive.
+
+## Traps learned day 2 (2026-12-23)
+
+- **Laminar artifact floor in shell dTE** (exp08b): ordinal dTE on the
+  high-|k| shell of an essentially-zero field reads −0.86…−1.06 with NO
+  event present (control: E=2.3e-8, never turbulent in the window). Any
+  "arrow persists through collapse" claim must subtract this floor. Rule:
+  every sliding-window dTE on a decaying field ships with a laminar
+  control and a turbulent baseline in the same script (exp08b pattern).
+- **Low-|k| shell is the honest carrier**: turbulent baseline −0.47,
+  laminar floor 0.000 exactly — the large-scale arrow has a true zero
+  reference, unlike the high shell.
+- **Ordinary differential bug class**: exp05 first ran on a
+  quantile-binned channel matrix — the banned binning, reintroduced via
+  a library default. Symbol inputs are authoritative; never re-bin.
