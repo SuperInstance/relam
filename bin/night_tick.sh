@@ -86,7 +86,9 @@ PY
 run_py ramprate /tmp/relam_ramprate.py
 
 # 3) exp03 transient-chaos hunt at L in [6pi, 7pi, 8pi]: seed 1e-6 noise,
-#    measure laminar lifetime (first sustained E < 1e-4)
+#    measure laminar lifetime (first sustained E < 1e-4 AFTER E > 0.1)
+#    2026-12-22 night fix: onset-gated — never declare death before
+#    turbulence (a 1e-6 seed starts at E~5e-13; raw thresholds misfire).
 cat > /tmp/relam_transient.py <<'PY'
 import json, sys
 from pathlib import Path
@@ -101,15 +103,22 @@ for L in (6*np.pi, 7*np.pi, 8*np.pi):
         ks = KS(L=L, N=256, h=0.1, seed=seed)
         rng = np.random.default_rng(seed)
         ks.v = np.fft.fft(1e-6*rng.standard_normal(256)); ks.v[0] = 0.0
-        t_dead, e_prev = None, 0.0
-        for blk in range(400):  # up to t=4000
+        was_turb, t_dead, t_onset = False, None, None
+        for blk in range(800):  # up to t=8000
             ks.step(int(10/ks.h))
             e = ks.energy()
-            if e < 1e-4:
+            if (not was_turb) and e > 0.1:
+                was_turb = True; t_onset = ks.t
+            if was_turb and e < 1e-4:
                 t_dead = ks.t; break
-        lifetimes.append(t_dead if t_dead is not None else 4000.0)
-        print(f"L={L/np.pi}pi seed={seed} life={lifetimes[-1]:.0f}", flush=True)
-    res[f"L{L/np.pi:.0f}pi"] = lifetimes
+        lifetimes.append({
+            'seed': seed,
+            'turb_onset': t_onset if was_turb else None,
+            'lifetime_from_onset': (t_dead - t_onset) if (t_dead and t_onset) else None,
+            'censored': t_dead is None,
+        })
+        print(f"L={L/np.pi}pi seed={seed} onset={t_onset} dead={t_dead} censored={t_dead is None}", flush=True)
+    res[f'L{L/np.pi:.0f}pi'] = lifetimes
 Path('/root/relam/results/exp03_transient_lifetimes.json').write_text(json.dumps(res, indent=2))
 PY
 run_py transient /tmp/relam_transient.py
