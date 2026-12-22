@@ -102,6 +102,24 @@ what falls out when you take it seriously.
   genuinely dominates one-dwell steering (command influence ~0.1 bits/use).
   exp09 v2 = state-enrichment ladder (A: E-bin, B: +trend, C: +1 history
   step) + BA; exp09b v2 sweeps it over DT in {25,100,400}t.
+- **exp09b v2 result (2026-12-23 06:00).** Two robust facts and one design
+  burial:
+  1. C_A(DT) — the energy channel, 6 E-bins — RISES with dwell:
+     0.53 (25t) → 0.83 (100t) → 1.08 (400t) bits/use. The rate-capacity
+     tradeoff is real and is W1's quantitative spine: slower command
+     epochs carry more bits per use (max 2.807 = log2 7; 400t ≈ 39%).
+  2. Lifts B−A and C−B are NEGATIVE at every dwell. Diagnosis is
+     TWO-fold: (a) sparsity — rung B tensor is 53% smoothing prior, rung C
+     82% prior (support 7%/3% of cells), numbers not interpretable as
+     geometry; (b) THEOREM — I(X;Y|S,D) ≤ I(X;Y|S) on average, so a
+     conditioning-more ladder is structurally incapable of pricing memory.
+     Buried design flaw; memory must be tested as a PAYOFF lift (does the
+     extra observable improve success-rate-optimal policy value), which
+     is exactly W7's comparison. Conditional-MI ladders cannot price
+     memory; payoffs can. That's a clean negative methodological result.
+  3. exp09's memory-ladder row in the paper table is replaced by the
+     C_A(DT) sweep; the memory question moves to exp10's payoff design.
+
 
 - State quantization is a modeling choice: results must survive a
   coarse/fine re-binning (6×3 vs 4×2) — report both before claiming W2.

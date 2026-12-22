@@ -65,20 +65,23 @@ capacity-achieving choice (fixed-width collapses turbulent mass).
 Empirical channel: s = (E-bin, Ė-bin) (6×3), input ν-ladder (7 commands),
 output next state, 20t per use, 16 seeds. Achievable rates:
 
-| Rung (state) | Rate (bits/use) | state-permuted null |
-|---|---|---|
-| A: E-bin (6 states) | ⟳ | ⟳ |
-| B: + trend (18 states) | ⟳ | ⟳ |
-| C: + 1 history step (36 states) | ⟳ | ⟳ |
-| lift B − A (trend, bits) | ⟳ | — |
-| lift C − B (history, bits) | ⟳ | — |
+| Dwell DT | C (bits/use) |
+|---|---|
+| 25t | 0.53 |
+| 100t | 0.83 |
+| 400t | 1.08 |
 
-Computed with Blahut–Arimoto on the empirical channel (the v1 greedy
-optimizer collapsed to deterministic policies, where I(X;Y|S) ≡ 0 — caught
-and fixed; see HORIZON.md §4). Rate sweep over command dwell in
-exp09b. Interpretation (pending numbers): positive lifts price the trend
-observable and one step of history in bits; a dwell-dependent capacity
-curve is the rate-capacity tradeoff of a driven transition.
+Energy channel (6 E-bins, 7 command levels), Blahut–Arimoto on the
+empirical channel. The capacity rises with dwell: slower command epochs
+carry more bits per use — the rate-capacity tradeoff of a driven
+transition (max 2.807 = log2 7). Two design notes: (1) the v1 greedy
+optimizer collapsed to deterministic policies where I(X;Y|S) ≡ 0 — caught
+and fixed with BA (HORIZON.md §4); (2) the state-enrichment ladder
+(E → +trend → +history) gave negative "lifts" that are uninterpretable —
+rung B/C tensors are 53%/82% smoothing prior, and conditional MI is
+non-increasing under extra conditioning by theorem. Memory is therefore
+priced as a payoff lift (W7), not an MI lift: conditional-MI ladders
+cannot price memory, payoffs can.
 
 ## 5. New: pointwise cascade through decay events (exp06 → exp10) ⟳
 
