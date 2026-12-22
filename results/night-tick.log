@@ -383,3 +383,5 @@ L=7.0pi seed=3 onset=79.99999999999973 dead=None censored=True
 L=7.0pi seed=4 onset=79.99999999999973 dead=None censored=True
 L=7.0pi seed=5 onset=79.99999999999973 dead=None censored=True
 L=7.0pi seed=6 onset=70.0000000000003 dead=None censored=True
+L=7.0pi seed=7 onset=70.0000000000003 dead=None censored=True
+L=8.0pi seed=0 onset=70.0000000000003 dead=None censored=True

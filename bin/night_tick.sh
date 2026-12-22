@@ -143,4 +143,5 @@ run_py figure /tmp/relam_fig.py
 
 git add -A
 git -c user.name=prospector -c user.email=prospector@kimi.local commit -q -m "night tick: multiseed exp01, ramp-rate exp04, transient lifetimes, fig" && echo "committed $(git rev-parse --short HEAD)" >> "$LOG" || echo "nothing new to commit" >> "$LOG"
+git push -q origin main 2>>"$LOG" && echo "pushed $(git rev-parse --short HEAD)" >> "$LOG" || echo "push failed (creds?) — staying local" >> "$LOG"
 echo "=== tick complete $(date -Is) ===" >> "$LOG"
