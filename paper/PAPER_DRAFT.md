@@ -65,26 +65,31 @@ capacity-achieving choice (fixed-width collapses turbulent mass).
 Empirical channel: s = (E-bin, Ė-bin) (6×3), input ν-ladder (7 commands),
 output next state, 20t per use, 16 seeds. Achievable rates:
 
-| Policy class | Rate (bits/use) |
-|---|---|
-| C₁ history-blind | ⟳ |
-| C₂ state-conditioned | ⟳ |
-| C₂, state-permuted null | ⟳ |
-| memory lift C₂ − C₁ | ⟳ |
-| structure lift C₂ − null | ⟳ |
+| Rung (state) | Rate (bits/use) | state-permuted null |
+|---|---|---|
+| A: E-bin (6 states) | ⟳ | ⟳ |
+| B: + trend (18 states) | ⟳ | ⟳ |
+| C: + 1 history step (36 states) | ⟳ | ⟳ |
+| lift B − A (trend, bits) | ⟳ | — |
+| lift C − B (history, bits) | ⟳ | — |
 
-Interpretation (pending numbers): a positive memory lift is the bit-price of
-the hysteresis measured in §3; a positive structure lift says the
-state-conditional transition tensor itself carries the capacity, not merely
-the input-output marginals.
+Computed with Blahut–Arimoto on the empirical channel (the v1 greedy
+optimizer collapsed to deterministic policies, where I(X;Y|S) ≡ 0 — caught
+and fixed; see HORIZON.md §4). Rate sweep over command dwell in
+exp09b. Interpretation (pending numbers): positive lifts price the trend
+observable and one step of history in bits; a dwell-dependent capacity
+curve is the rate-capacity tradeoff of a driven transition.
 
 ## 5. New: pointwise cascade through decay events (exp06 → exp10) ⟳
 
 exp06 hunts *spontaneous* relaminarizations in the transient-chaos window
 near onset (L ∈ [3π, 5.5π], no quench; turbulence onset E > 0.1 gated,
-decay to E < 1e-4, t_cap = 20000). The 6π–8π band was checked separately
-and is a clean negative (sustained chaos, all runs censored). exp10 will
-take each caught event, compute pointwise dTE on the (mode, time) grid,
+decay to E < 1e-4, t_cap = 20000). Result: complete clean negative — all
+36 runs sustain turbulence to cap; the 6π–8π band was already negative.
+Spontaneous decay at accessible L is not forthcoming from this protocol.
+Event source re-aimed: marginal-quench stochastic collapses (ν ≈ 30–50 at
+L=16π, genuinely uncertain outcome) — same command, uncertain fate. exp10
+will resolve each caught event with pointwise dTE on the (mode, time) grid
 and render the cascade: the moving front where local predictability dies.
 Claim under test (W3, HORIZON.md): the cascade enters at low shells and
 the laminar floor absorbs last.

@@ -90,15 +90,18 @@ what falls out when you take it seriously.
 
 ## 4. Failure modes we are watching
 
-- **exp09 first pass came back ~0 bits/use at DT=20t — physics, not a bug.**
-  Diagnostic on the estimated tensor: H(Y|s,x) ≈ max entropy, command
-  influence ≈ 0.1 bits/use. At fast iid command rates the next state is
-  carried by the state's own momentum; the channel is state-dominated and
-  ~unsteerable within one dwell. Corollary: the usable channel lives at
-  slow command rates — exactly where the hysteresis memory (exp04) resides.
-  exp09b measures C(DT) as a rate sweep (DT ∈ {25,100,400}t). Claim
-  refined: the memory lift C_k2−C_k1 should appear only where branch state
-  survives the dwell. The rate-capacity tradeoff itself is a new object.
+- **exp09 first pass came back ~0 bits/use — two causes, one ours.** The
+  dominant cause was an optimizer bug, ours: greedy corner-ascent jumps to
+  deterministic per-state policies, and I(X;Y|S) under a deterministic
+  policy is identically zero, so every rung collapsed to 0.0000. Caught by
+  the DT=400 tensor showing strong command separation (ν=1 lands E-bin 4,
+  ν=80 lands E-bin 0). Fixed with Blahut-Arimoto
+  (relam.forecast.ba_conditional), validated on synthetic channels to the
+  4th decimal; corner-policy failure reproduced on the same fixture.
+  Second cause is physical and stands: at DT=20-25t the state's momentum
+  genuinely dominates one-dwell steering (command influence ~0.1 bits/use).
+  exp09 v2 = state-enrichment ladder (A: E-bin, B: +trend, C: +1 history
+  step) + BA; exp09b v2 sweeps it over DT in {25,100,400}t.
 
 - State quantization is a modeling choice: results must survive a
   coarse/fine re-binning (6×3 vs 4×2) — report both before claiming W2.
@@ -108,3 +111,14 @@ what falls out when you take it seriously.
   k=1 policy is computed but not yet used in the objective — disclose.
 - Event sample size from exp06 may be small (self-annihilating process);
   W3 claims shape, not rates, unless n ≥ 30 events.
+
+## 5. Events: source decision (2026-12-23)
+
+exp06's near-onset hunt (L in [3pi,5.5pi], 6 seeds, t_cap=20000, tiny-noise
+seeds) is a COMPLETE clean negative — all 36 runs reach turbulence and none
+decay within cap; the 6pi-8pi band was already negative. Spontaneous decay
+events at accessible L are not forthcoming from this protocol. W3/W6 event
+source re-aimed: MARGINAL QUENCH stochastic collapses (nu ~ 30-50 at
+L=16pi, where outcome is genuinely uncertain — exp03 showed nu=40 sustains
+arrow 3x longer). Same command, uncertain fate = a real prediction problem
+instead of a scripted one.

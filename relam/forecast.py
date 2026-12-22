@@ -100,25 +100,58 @@ def rate_k1(P: np.ndarray, pol: np.ndarray) -> float:
 
 def best_policy_k1(P: np.ndarray, restarts: int = 4, iters: int = 20,
                    seed: int = 0) -> np.ndarray:
+    """DEPRECATED greedy corner-ascent — kept only so old call-sites fail
+    loudly if revived. Deterministic corner policies give I(X;Y|S)=0
+    identically; use ba_conditional instead (bug burned 2026-12-23)."""
+    raise RuntimeError("best_policy_k1 is broken by design; use ba_conditional")
+
+
+def fit_policy_k1(P: np.ndarray, iters: int = 300, seed: int = 0) -> np.ndarray:
+    _, pol = ba_conditional(P, iters=iters, seed=seed)
+    return pol
+
+
+def ba_conditional(P: np.ndarray, iters: int = 300, seed: int = 0,
+                   init: np.ndarray | None = None):
+    """Blahut-Arimoto for the state-conditioned achievable rate.
+
+    P: (S, X, Y) channel rows. Maximizes (1/S) * sum_s I(X;Y | s) over
+    per-state input policies p(x|s). The greedy corner-ascent version used
+    in the first exp09 pass was WRONG: deterministic policies make
+    I(X;Y|S) identically zero, so corner descent collapses to 0 bits
+    (caught 2026-12-23 when all rungs read 0.0000). BA is the standard
+    fix and is the same algorithm family as the cited channel-capacity
+    crate — here extended with per-state conditioning.
+
+    Returns (rate_bits_per_use, policy (S,X)).
+    """
     rng = np.random.default_rng(seed)
-    best_r, best_p = -1.0, None
-    for _ in range(restarts):
-        pol = rng.dirichlet(np.ones(N_X), size=N_S)
-        for _ in range(iters):
-            for c in range(N_S):
-                vals = np.zeros(N_X)
-                for x in range(N_X):
-                    old = pol[c].copy()
-                    pol[c] = 0.0
-                    pol[c, x] = 1.0
-                    vals[x] = rate_k1(P, pol)
-                    pol[c] = old
-                pol[c] = 0.0
-                pol[c, int(np.argmax(vals))] = 1.0
-            r = rate_k1(P, pol)
-            if r > best_r:
-                best_r, best_p = r, pol.copy()
-    return best_p if best_p is not None else pol
+    S, X, Y = P.shape
+    pol = init if init is not None else rng.dirichlet(np.ones(X), size=S)
+    pol = np.clip(pol, 1e-12, None)
+    pol /= pol.sum(axis=1, keepdims=True)
+    for _ in range(iters):
+        q = np.einsum("sx,sxy->sy", pol, P)          # p(y|s) under policy
+        with np.errstate(divide="ignore", invalid="ignore"):
+            D = np.einsum("sxy,sxy->sx", P, np.log2(P / q[:, None, :]))
+        pol = pol * np.power(2.0, D)
+        pol /= pol.sum(axis=1, keepdims=True)
+    q = np.einsum("sx,sxy->sy", pol, P)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        logt = np.log2(P / q[:, None, :])
+    joint = np.einsum("sx,sxy->sxy", pol, P)
+    mi = np.nansum(joint * logt)
+    return float(mi.sum() / S), pol
+
+
+def rate_of(P: np.ndarray, pol: np.ndarray) -> float:
+    """Achievable (1/S) sum_s I(X;Y|s) for a given policy (for reporting)."""
+    S = P.shape[0]
+    q = np.einsum("sx,sxy->sy", pol, P)
+    joint = np.einsum("sx,sxy->sxy", pol, P)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        logt = np.log2(joint / (pol[:, :, None] * q[:, None, :]))
+    return float(np.nansum(joint * logt) / S)
 
 
 # --- forecasting -------------------------------------------------------------
@@ -215,8 +248,8 @@ def main() -> None:
     if a.mode == "fit":
         counts = fit_stream(list(range(a.seeds)), a.budget, a.L)
         P = tensor_from(counts)
-        pol = best_policy_k1(P)
-        C = rate_k1(P, pol)
+        pol = fit_policy_k1(P)
+        C = rate_of(P, pol)
         bundle = {
             "L": a.L, "dt": DT, "nu_ladder": list(NU_LADDER),
             "E_edges": list(E_EDGES), "dE_edges": list(D_EDGES),
