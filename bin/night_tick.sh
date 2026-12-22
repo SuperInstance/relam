@@ -141,6 +141,13 @@ print('figure written')
 PY
 run_py figure /tmp/relam_fig.py
 
+# 5) day-2 suite: capacity, q-spectrum, shell TE + controls, all figures
+run_py exp05 experiments/exp05_capacity.py
+run_py exp07 experiments/exp07_qspectrum.py
+run_py exp08 experiments/exp08_shell_te.py
+run_py exp08b experiments/exp08b_laminar_control.py
+run_py figures experiments/figures.py
+
 git add -A
 git -c user.name=prospector -c user.email=prospector@kimi.local commit -q -m "night tick: multiseed exp01, ramp-rate exp04, transient lifetimes, fig" && echo "committed $(git rev-parse --short HEAD)" >> "$LOG" || echo "nothing new to commit" >> "$LOG"
 git push -q origin main 2>>"$LOG" && echo "pushed $(git rev-parse --short HEAD)" >> "$LOG" || echo "push failed (creds?) — staying local" >> "$LOG"
