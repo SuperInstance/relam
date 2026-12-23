@@ -123,7 +123,8 @@ turbulent stratum (bin 4, near-stationary Ė) — the comparison is within the
 turbulent band, not across regimes; the arm proved more marginal than the
 pilots indicated (6.25% overall success); and the curvature bit was selected
 after two instruments died in design (a history bit constant at turbulent
-ambient, a fold-history bit with no branch variance).
+ambient; a bistable band that is not noise-episodic — both reported in
+HORIZON.md).
 
 > **Unit-correction note (2026-12-23, verification-tick finding).** The
 > RCT's `branch()` chunks the quench as `range(int(dwell/100))` calls of
@@ -137,9 +138,9 @@ ambient, a fold-history bit with no branch variance).
 > reproduced the physics to printed digits, so the channel claim stands
 > with the corrected dwell as its boundary condition — and the corrected
 > dwell is the natural next experiment.
-ambient; a bistable band that is not noise-episodic — both reported in
-HORIZON.md). Decision value here means value for *this* command, *this*
-outcome, *this* regime.
+
+Decision value here means value for *this* command, *this* outcome, *this*
+regime.
 
 The finding motivates the paper's framing directly: if one bit of history
 moves command success eightfold at the marginal edge, then the induced
