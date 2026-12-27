@@ -1,0 +1,956 @@
+{
+  "experiment": "exp12_estimator_swap",
+  "date": "2026-12-27",
+  "note": "Raw time series were not saved by exp04/exp05; all series regenerated with the original seeds/pipelines. exp05 reproduction deltas and exp04 seed-7 reproduction deltas are recorded in the output.",
+  "exp05_capacity": {
+    "L4pi": {
+      "L": 12.566370614359172,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 0.46978199225712314,
+          "cap_plugin_saved_exp05": 0.4697819922571231,
+          "cap_reproduction_delta": 5.551115123125783e-17,
+          "mi_plugin_bits": 0.3831435371363769,
+          "mi_miller_madow_bits": 0.38193928418071,
+          "mi_jackknife_bits": 0.3819073229663843,
+          "mi_shrinkage_bits": 0.33964486156697926,
+          "mi_shrinkage_lambda": 0.01474256582890977,
+          "cap_jackknife_block_bits": 0.4697306718290477,
+          "cap_shrinkage_bits": 0.41273203443922746,
+          "cap_shrinkage_lambda": 0.0325261778340745,
+          "cap_permutation_mean_bits": 0.025345466219646798,
+          "cap_permutation_sd_bits": 0.014988508349817409,
+          "cap_permutation_centred_bits": 0.44443652603747635,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 0.5331375823012923,
+          "cap_plugin_saved_exp05": 0.5331375823012924,
+          "cap_reproduction_delta": -1.1102230246251565e-16,
+          "mi_plugin_bits": 0.45551751514239613,
+          "mi_miller_madow_bits": 0.45430516636853985,
+          "mi_jackknife_bits": 0.4542699916302695,
+          "mi_shrinkage_bits": 0.41539149013474064,
+          "mi_shrinkage_lambda": 0.012674963045246571,
+          "cap_jackknife_block_bits": 0.533098075864487,
+          "cap_shrinkage_bits": 0.44475718818208676,
+          "cap_shrinkage_lambda": 0.04913372461648115,
+          "cap_permutation_mean_bits": 0.027070287113873114,
+          "cap_permutation_sd_bits": 0.01764738643122207,
+          "cap_permutation_centred_bits": 0.5060672951874191,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 0.7171694962283122,
+          "cap_plugin_saved_exp05": 0.7171694962283122,
+          "cap_reproduction_delta": 0.0,
+          "mi_plugin_bits": 0.39248966912172195,
+          "mi_miller_madow_bits": 0.3887585612573539,
+          "mi_jackknife_bits": 0.38867012468520556,
+          "mi_shrinkage_bits": 0.3693636634266948,
+          "mi_shrinkage_lambda": 0.00924589178079899,
+          "cap_jackknife_block_bits": 0.7163693270676763,
+          "cap_shrinkage_bits": 0.5847086501426457,
+          "cap_shrinkage_lambda": 0.056235563232441096,
+          "cap_permutation_mean_bits": 0.02540136126660634,
+          "cap_permutation_sd_bits": 0.01580093686568855,
+          "cap_permutation_centred_bits": 0.6917681349617059,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        }
+      }
+    },
+    "L6pi": {
+      "L": 18.84955592153876,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 1.364018972647956,
+          "cap_plugin_saved_exp05": 1.3366962503804352,
+          "cap_reproduction_delta": 0.02732272226752075,
+          "mi_plugin_bits": 1.025466735822067,
+          "mi_miller_madow_bits": 1.0170369651323987,
+          "mi_jackknife_bits": 1.0089090933587386,
+          "mi_shrinkage_bits": 1.0184204504090628,
+          "mi_shrinkage_lambda": 0.0024622278603728368,
+          "cap_jackknife_block_bits": 1.2824119816188748,
+          "cap_shrinkage_bits": 1.3419987635782675,
+          "cap_shrinkage_lambda": 0.004578952491547818,
+          "cap_permutation_mean_bits": 0.16708143780442322,
+          "cap_permutation_sd_bits": 0.11259452553100974,
+          "cap_permutation_centred_bits": 1.1969375348435327,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 1.074163192202954,
+          "cap_plugin_saved_exp05": 1.0778677349281502,
+          "cap_reproduction_delta": -0.0037045427251962693,
+          "mi_plugin_bits": 0.993977578033546,
+          "mi_miller_madow_bits": 0.9770046951995582,
+          "mi_jackknife_bits": 0.9629256526096697,
+          "mi_shrinkage_bits": 0.9908658927797958,
+          "mi_shrinkage_lambda": 0.002441493746844633,
+          "cap_jackknife_block_bits": 0.4821440860448156,
+          "cap_shrinkage_bits": 1.0563728678385444,
+          "cap_shrinkage_lambda": 0.004530404829318119,
+          "cap_permutation_mean_bits": 0.15978822886597802,
+          "cap_permutation_sd_bits": 0.10007863129776592,
+          "cap_permutation_centred_bits": 0.914374963336976,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 1.0182472955485973,
+          "cap_plugin_saved_exp05": 0.9966452525726673,
+          "cap_reproduction_delta": 0.021602042975929936,
+          "mi_plugin_bits": 0.943643378553764,
+          "mi_miller_madow_bits": 0.933693757582116,
+          "mi_jackknife_bits": 0.9263159588599592,
+          "mi_shrinkage_bits": 0.9372715447984554,
+          "mi_shrinkage_lambda": 0.002677193016910023,
+          "cap_jackknife_block_bits": 0.949649763473996,
+          "cap_shrinkage_bits": 0.9994509850967348,
+          "cap_shrinkage_lambda": 0.0049973649406061926,
+          "cap_permutation_mean_bits": 0.16701442642999698,
+          "cap_permutation_sd_bits": 0.09747405159847611,
+          "cap_permutation_centred_bits": 0.8512328691186003,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        }
+      }
+    },
+    "L8pi": {
+      "L": 25.132741228718345,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 1.736878410802493,
+          "cap_plugin_saved_exp05": 1.736878410802493,
+          "cap_reproduction_delta": 0.0,
+          "mi_plugin_bits": 1.453794073978597,
+          "mi_miller_madow_bits": 1.4441600503332617,
+          "mi_jackknife_bits": 1.4391722301223808,
+          "mi_shrinkage_bits": 1.4363769181079993,
+          "mi_shrinkage_lambda": 0.0037927239877850656,
+          "cap_jackknife_block_bits": 1.7117523743146066,
+          "cap_shrinkage_bits": 1.6963652601003603,
+          "cap_shrinkage_lambda": 0.008145033408919273,
+          "cap_permutation_mean_bits": 0.07366350611988014,
+          "cap_permutation_sd_bits": 0.03287041768046311,
+          "cap_permutation_centred_bits": 1.663214904682613,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 0.6988808089816407,
+          "cap_plugin_saved_exp05": 0.6988808089816407,
+          "cap_reproduction_delta": 0.0,
+          "mi_plugin_bits": 0.6237888195785138,
+          "mi_miller_madow_bits": 0.6043912391968135,
+          "mi_jackknife_bits": 0.6027737710288648,
+          "mi_shrinkage_bits": 0.6191501637441392,
+          "mi_shrinkage_lambda": 0.005667170432452171,
+          "cap_jackknife_block_bits": 0.6845971435751128,
+          "cap_shrinkage_bits": 0.6689887231212204,
+          "cap_shrinkage_lambda": 0.01601769019012569,
+          "cap_permutation_mean_bits": 0.07642273001650722,
+          "cap_permutation_sd_bits": 0.03584372375325345,
+          "cap_permutation_centred_bits": 0.6224580789651335,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 1.0121904658958676,
+          "cap_plugin_saved_exp05": 1.0121904658958678,
+          "cap_reproduction_delta": -2.220446049250313e-16,
+          "mi_plugin_bits": 0.9214470057021265,
+          "mi_miller_madow_bits": 0.9040351690017424,
+          "mi_jackknife_bits": 0.900874042499936,
+          "mi_shrinkage_bits": 0.9117678861493116,
+          "mi_shrinkage_lambda": 0.004989667255683011,
+          "cap_jackknife_block_bits": 0.9857547374500086,
+          "cap_shrinkage_bits": 0.9798801768302966,
+          "cap_shrinkage_lambda": 0.012295855826212967,
+          "cap_permutation_mean_bits": 0.0706985987866897,
+          "cap_permutation_sd_bits": 0.03316914888859261,
+          "cap_permutation_centred_bits": 0.9414918671091779,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        }
+      }
+    },
+    "L12pi": {
+      "L": 37.69911184307752,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 0.1362842337238458,
+          "cap_plugin_saved_exp05": 0.10692282365156175,
+          "cap_reproduction_delta": 0.029361410072284044,
+          "mi_plugin_bits": 0.06643261995396076,
+          "mi_miller_madow_bits": 0.0616156081312931,
+          "mi_jackknife_bits": 0.061436150948772195,
+          "mi_shrinkage_bits": 0.06446916425623431,
+          "mi_shrinkage_lambda": 0.008546032352135973,
+          "cap_jackknife_block_bits": 0.025200478662901205,
+          "cap_shrinkage_bits": 0.08160857410782821,
+          "cap_shrinkage_lambda": 0.22524455666840051,
+          "cap_permutation_mean_bits": 0.009495258787478877,
+          "cap_permutation_sd_bits": 0.008702865671792605,
+          "cap_permutation_centred_bits": 0.12678897493636693,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 0.14146460586898688,
+          "cap_plugin_saved_exp05": 0.1043947366539007,
+          "cap_reproduction_delta": 0.037069869215086176,
+          "mi_plugin_bits": 0.06705479100701105,
+          "mi_miller_madow_bits": 0.062205395911585956,
+          "mi_jackknife_bits": 0.062001070316256346,
+          "mi_shrinkage_bits": 0.06493964917853597,
+          "mi_shrinkage_lambda": 0.008548067312900686,
+          "cap_jackknife_block_bits": 0.06093393793428259,
+          "cap_shrinkage_bits": 0.07943644931000239,
+          "cap_shrinkage_lambda": 0.24562720111206443,
+          "cap_permutation_mean_bits": 0.008948201057381103,
+          "cap_permutation_sd_bits": 0.006786431560663309,
+          "cap_permutation_centred_bits": 0.13251640481160576,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 0.15076713091446484,
+          "cap_plugin_saved_exp05": 0.05645493824448164,
+          "cap_reproduction_delta": 0.0943121926699832,
+          "mi_plugin_bits": 0.08014413414581462,
+          "mi_miller_madow_bits": 0.0751693236599906,
+          "mi_jackknife_bits": 0.07495685057558177,
+          "mi_shrinkage_bits": 0.07766470451323801,
+          "mi_shrinkage_lambda": 0.008957777013784654,
+          "cap_jackknife_block_bits": 0.10947024182702059,
+          "cap_shrinkage_bits": 0.09925820596887885,
+          "cap_shrinkage_lambda": 0.18578396233482586,
+          "cap_permutation_mean_bits": 0.01010210247473416,
+          "cap_permutation_sd_bits": 0.008520248760548098,
+          "cap_permutation_centred_bits": 0.14066502843973067,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        }
+      }
+    },
+    "L16pi": {
+      "L": 50.26548245743669,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 0.11853447085199863,
+          "cap_plugin_saved_exp05": 0.04503010443644614,
+          "cap_reproduction_delta": 0.0735043664155525,
+          "mi_plugin_bits": 0.06738440989102099,
+          "mi_miller_madow_bits": 0.06256739806835333,
+          "mi_jackknife_bits": 0.0624682492655495,
+          "mi_shrinkage_bits": 0.0666567823755765,
+          "mi_shrinkage_lambda": 0.008552693007947285,
+          "cap_jackknife_block_bits": 0.06480974074663237,
+          "cap_shrinkage_bits": 0.08254911003486982,
+          "cap_shrinkage_lambda": 0.1703797681242734,
+          "cap_permutation_mean_bits": 0.00806856008307827,
+          "cap_permutation_sd_bits": 0.006431421126544743,
+          "cap_permutation_centred_bits": 0.11046591076892036,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 0.12662834306205653,
+          "cap_plugin_saved_exp05": 0.056294966539462296,
+          "cap_reproduction_delta": 0.07033337652259423,
+          "mi_plugin_bits": 0.07662389872807948,
+          "mi_miller_madow_bits": 0.07177450363265439,
+          "mi_jackknife_bits": 0.07168446750408464,
+          "mi_shrinkage_bits": 0.07622656386924505,
+          "mi_shrinkage_lambda": 0.007728958475557129,
+          "cap_jackknife_block_bits": 0.07646394314041816,
+          "cap_shrinkage_bits": 0.09514238601079833,
+          "cap_shrinkage_lambda": 0.13352675643761647,
+          "cap_permutation_mean_bits": 0.008938485914685492,
+          "cap_permutation_sd_bits": 0.008126853022829297,
+          "cap_permutation_centred_bits": 0.11768985714737104,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 0.21432507536319795,
+          "cap_plugin_saved_exp05": 0.07847049192255727,
+          "cap_reproduction_delta": 0.13585458344064066,
+          "mi_plugin_bits": 0.17215316875447453,
+          "mi_miller_madow_bits": 0.16717835826865052,
+          "mi_jackknife_bits": 0.1670572250898772,
+          "mi_shrinkage_bits": 0.1708825433868652,
+          "mi_shrinkage_lambda": 0.005785457165211577,
+          "cap_jackknife_block_bits": 0.18244030260326038,
+          "cap_shrinkage_bits": 0.19523190196496706,
+          "cap_shrinkage_lambda": 0.046659456044321757,
+          "cap_permutation_mean_bits": 0.009066696859175712,
+          "cap_permutation_sd_bits": 0.007150524103105515,
+          "cap_permutation_centred_bits": 0.20525837850402223,
+          "permutation_p": 0.00398406374501992,
+          "n_permutations": 250
+        }
+      }
+    },
+    "L32pi": {
+      "L": 100.53096491487338,
+      "n_samples": 600,
+      "taus": {
+        "tau1": {
+          "n_pairs": 599,
+          "cap_plugin_bits": 0.00859637972162901,
+          "cap_plugin_saved_exp05": 0.027266418069031125,
+          "cap_reproduction_delta": -0.018670038347402114,
+          "mi_plugin_bits": 0.0037343338586757584,
+          "mi_miller_madow_bits": -0.001082677963991899,
+          "mi_jackknife_bits": -0.0011784148092597313,
+          "mi_shrinkage_bits": 0.0035243716088682476,
+          "mi_shrinkage_lambda": 0.011882677297400158,
+          "cap_jackknife_block_bits": -0.013113513193742543,
+          "cap_shrinkage_bits": 0.0,
+          "cap_shrinkage_lambda": 1.0,
+          "cap_permutation_mean_bits": 0.009998105407350352,
+          "cap_permutation_sd_bits": 0.007707304561424743,
+          "cap_permutation_centred_bits": -0.001401725685721342,
+          "permutation_p": 0.47410358565737054,
+          "n_permutations": 250
+        },
+        "tau5": {
+          "n_pairs": 595,
+          "cap_plugin_bits": 0.015368688724598206,
+          "cap_plugin_saved_exp05": 0.11016694113835647,
+          "cap_reproduction_delta": -0.09479825241375826,
+          "mi_plugin_bits": 0.008512818988365551,
+          "mi_miller_madow_bits": 0.0036634238929404636,
+          "mi_jackknife_bits": 0.003557740886273031,
+          "mi_shrinkage_bits": 0.007975820169807163,
+          "mi_shrinkage_lambda": 0.012125459832275089,
+          "cap_jackknife_block_bits": -0.029475899514791903,
+          "cap_shrinkage_bits": -1.6017132519074588e-16,
+          "cap_shrinkage_lambda": 1.0,
+          "cap_permutation_mean_bits": 0.008105955785380899,
+          "cap_permutation_sd_bits": 0.006660777121700483,
+          "cap_permutation_centred_bits": 0.007262732939217307,
+          "permutation_p": 0.11952191235059761,
+          "n_permutations": 250
+        },
+        "tau20": {
+          "n_pairs": 580,
+          "cap_plugin_bits": 0.011036387134202448,
+          "cap_plugin_saved_exp05": 0.013409991307236873,
+          "cap_reproduction_delta": -0.002373604173034425,
+          "mi_plugin_bits": 0.009763139705497331,
+          "mi_miller_madow_bits": 0.0047883292196733195,
+          "mi_jackknife_bits": 0.004700589020959711,
+          "mi_shrinkage_bits": 0.010065682423318213,
+          "mi_shrinkage_lambda": 0.011417942787988952,
+          "cap_jackknife_block_bits": -0.03984396167278062,
+          "cap_shrinkage_bits": 4.029383489763298e-05,
+          "cap_shrinkage_lambda": 0.9408746484432109,
+          "cap_permutation_mean_bits": 0.008811577556901323,
+          "cap_permutation_sd_bits": 0.007242437067606975,
+          "cap_permutation_centred_bits": 0.0022248095773011248,
+          "permutation_p": 0.2549800796812749,
+          "n_permutations": 250
+        }
+      }
+    }
+  },
+  "exp04_hysteresis": {
+    "reproduction_seed7": {
+      "hold50": {
+        "max_abs_delta_up_vs_saved": 0.1957213187419758,
+        "max_abs_delta_down_vs_saved": 0.04105774398708201
+      },
+      "hold200": {
+        "max_abs_delta_up_vs_saved": 0.26678211284546405,
+        "max_abs_delta_down_vs_saved": 0.1781754400997495
+      }
+    },
+    "hold50": {
+      "seeds": [
+        7,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "snapshot": {
+        "estimator": "E_snapshot",
+        "per_nu": [
+          {
+            "nu": 1.0,
+            "mean_diff": -0.16698953954504786,
+            "sd_diff": 0.2686721527644236,
+            "frac_positive": 0.25,
+            "signflip_p": 0.022797720227977204
+          },
+          {
+            "nu": 1.5,
+            "mean_diff": 0.018388100254731327,
+            "sd_diff": 0.1547796420473235,
+            "frac_positive": 0.625,
+            "signflip_p": 0.6331366863313669
+          },
+          {
+            "nu": 2.25,
+            "mean_diff": -0.082661005148595,
+            "sd_diff": 0.09879468107536452,
+            "frac_positive": 0.125,
+            "signflip_p": 0.0037996200379962005
+          },
+          {
+            "nu": 3.375,
+            "mean_diff": -0.015490151387332996,
+            "sd_diff": 0.03997211828167614,
+            "frac_positive": 0.3125,
+            "signflip_p": 0.1444855514448555
+          },
+          {
+            "nu": 5.0625,
+            "mean_diff": -0.02619377304909316,
+            "sd_diff": 0.061114177408217514,
+            "frac_positive": 0.5,
+            "signflip_p": 0.10528947105289471
+          },
+          {
+            "nu": 7.5938,
+            "mean_diff": -0.11371826531778391,
+            "sd_diff": 0.008622231803958684,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 11.3907,
+            "mean_diff": -0.11265030877454715,
+            "sd_diff": 0.013682225303357935,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 17.0861,
+            "mean_diff": -0.0608034800312924,
+            "sd_diff": 0.016270353617896256,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 25.6291,
+            "mean_diff": -0.04537506637767326,
+            "sd_diff": 0.012571787811691387,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 38.4437,
+            "mean_diff": -0.034407504065831936,
+            "sd_diff": 0.004306516722334053,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          },
+          {
+            "nu": 57.6655,
+            "mean_diff": -0.02798212194571402,
+            "sd_diff": 0.0024975751934798902,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 86.4982,
+            "mean_diff": -0.01402999249192529,
+            "sd_diff": 0.0011035221466276007,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 129.7473,
+            "mean_diff": -0.0026500087726046744,
+            "sd_diff": 0.00020282359427813238,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 100.0,
+            "mean_diff": -0.0006620339419130864,
+            "sd_diff": 5.036006510516874e-05,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          }
+        ],
+        "global_signed_mean_diff": -0.04894465361390168,
+        "global_signflip_p_on_seed_signed_means": 9.999000099990002e-05,
+        "mean_abs_diff_across_nu_and_seeds": 0.06872267972195942,
+        "nu1_mean_diff": -0.16698953954504786,
+        "nu1_signflip_p": 0.022797720227977204,
+        "nu1_frac_positive": 0.25
+      },
+      "mean_tail10": {
+        "estimator": "E_mean_tail10",
+        "per_nu": [
+          {
+            "nu": 1.0,
+            "mean_diff": -0.19446408143797383,
+            "sd_diff": 0.21261551844314824,
+            "frac_positive": 0.125,
+            "signflip_p": 0.0016998300169983002
+          },
+          {
+            "nu": 1.5,
+            "mean_diff": 0.10337251218314936,
+            "sd_diff": 0.145393948984877,
+            "frac_positive": 0.8125,
+            "signflip_p": 0.012598740125987402
+          },
+          {
+            "nu": 2.25,
+            "mean_diff": -0.0537455523356368,
+            "sd_diff": 0.0881145801184836,
+            "frac_positive": 0.25,
+            "signflip_p": 0.031296870312968704
+          },
+          {
+            "nu": 3.375,
+            "mean_diff": 0.033881127839131595,
+            "sd_diff": 0.04741980713093473,
+            "frac_positive": 0.6875,
+            "signflip_p": 0.013898610138986101
+          },
+          {
+            "nu": 5.0625,
+            "mean_diff": -0.0422239230175867,
+            "sd_diff": 0.05814408793850627,
+            "frac_positive": 0.375,
+            "signflip_p": 0.0093990600939906
+          },
+          {
+            "nu": 7.5938,
+            "mean_diff": -0.1162163874482848,
+            "sd_diff": 0.010215569756462236,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 11.3907,
+            "mean_diff": -0.11478153194113908,
+            "sd_diff": 0.011715219307860292,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 17.0861,
+            "mean_diff": -0.058809964126132624,
+            "sd_diff": 0.013368445305720286,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 25.6291,
+            "mean_diff": -0.04730995468601144,
+            "sd_diff": 0.014596693851996632,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 38.4437,
+            "mean_diff": -0.03426619615906894,
+            "sd_diff": 0.004555435073695819,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          },
+          {
+            "nu": 57.6655,
+            "mean_diff": -0.028344999224741478,
+            "sd_diff": 0.0025995101613001627,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 86.4982,
+            "mean_diff": -0.015043373764419572,
+            "sd_diff": 0.001193906015756513,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 129.7473,
+            "mean_diff": -0.003169586730523869,
+            "sd_diff": 0.00024290412395827635,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 100.0,
+            "mean_diff": -0.0007295982974955326,
+            "sd_diff": 5.554856891690212e-05,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          }
+        ],
+        "global_signed_mean_diff": -0.04084653636762384,
+        "global_signflip_p_on_seed_signed_means": 9.999000099990002e-05,
+        "mean_abs_diff_across_nu_and_seeds": 0.06998253135399116,
+        "nu1_mean_diff": -0.19446408143797383,
+        "nu1_signflip_p": 0.0016998300169983002,
+        "nu1_frac_positive": 0.125
+      },
+      "per_seed_mean_abs_diff_snapshot": [
+        0.05280600038485274,
+        0.09019984829959785,
+        0.06636381227182471,
+        0.07122934375126475,
+        0.06333509233939755,
+        0.04620024306125773,
+        0.05826013367727841,
+        0.056926303320661294,
+        0.09075393069890515,
+        0.05615285829225715,
+        0.07959073283904668,
+        0.05657175785792386,
+        0.0739020909568481,
+        0.06697150540812487,
+        0.12051704597957416,
+        0.04978217641253563
+      ],
+      "per_seed_mean_abs_diff_mean_tail10": [
+        0.06494540080139904,
+        0.08530483417184435,
+        0.06332365885977695,
+        0.06742243592247661,
+        0.05209836556560561,
+        0.06318753624922405,
+        0.058857907777732706,
+        0.07104732132067121,
+        0.10688628352987328,
+        0.05810116346092849,
+        0.0504279310480248,
+        0.07326453804959634,
+        0.05992090682517647,
+        0.10215959523869743,
+        0.09166076735961971,
+        0.0511118554832114
+      ]
+    },
+    "hold200": {
+      "seeds": [
+        7,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "snapshot": {
+        "estimator": "E_snapshot",
+        "per_nu": [
+          {
+            "nu": 1.0,
+            "mean_diff": 0.07518039650014874,
+            "sd_diff": 0.22068389971714517,
+            "frac_positive": 0.75,
+            "signflip_p": 0.19258074192580743
+          },
+          {
+            "nu": 1.5,
+            "mean_diff": -0.1890980542194114,
+            "sd_diff": 0.15222112268389051,
+            "frac_positive": 0.0625,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 2.25,
+            "mean_diff": -0.12229010088507358,
+            "sd_diff": 0.12370778002098402,
+            "frac_positive": 0.1875,
+            "signflip_p": 0.0010998900109989002
+          },
+          {
+            "nu": 3.375,
+            "mean_diff": 0.0035093044698935247,
+            "sd_diff": 0.044692098142273845,
+            "frac_positive": 0.5,
+            "signflip_p": 0.7605239476052394
+          },
+          {
+            "nu": 5.0625,
+            "mean_diff": -0.0570895376208563,
+            "sd_diff": 0.03732925465747397,
+            "frac_positive": 0.0625,
+            "signflip_p": 0.00019998000199980003
+          },
+          {
+            "nu": 7.5938,
+            "mean_diff": -0.1087634629166089,
+            "sd_diff": 0.030377732593346765,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 11.3907,
+            "mean_diff": -0.1282902711279098,
+            "sd_diff": 0.012241745211609015,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 17.0861,
+            "mean_diff": -0.017027608267032063,
+            "sd_diff": 0.01288482948248673,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 25.6291,
+            "mean_diff": -0.014097298192795696,
+            "sd_diff": 0.012925314995764598,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 38.4437,
+            "mean_diff": -0.022889118694099854,
+            "sd_diff": 0.01668624849260913,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          },
+          {
+            "nu": 57.6655,
+            "mean_diff": -0.015029674991730243,
+            "sd_diff": 0.010114530864587922,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 86.4982,
+            "mean_diff": -0.0013666708008943196,
+            "sd_diff": 0.0009060209938255994,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 129.7473,
+            "mean_diff": -2.2129905507645824e-06,
+            "sd_diff": 1.466514877061263e-06,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 100.0,
+            "mean_diff": -6.383355856643647e-08,
+            "sd_diff": 4.230146467194928e-08,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          }
+        ],
+        "global_signed_mean_diff": -0.04266102668360566,
+        "global_signflip_p_on_seed_signed_means": 9.999000099990002e-05,
+        "mean_abs_diff_across_nu_and_seeds": 0.06410696943101919,
+        "nu1_mean_diff": 0.07518039650014874,
+        "nu1_signflip_p": 0.19258074192580743,
+        "nu1_frac_positive": 0.75
+      },
+      "mean_tail10": {
+        "estimator": "E_mean_tail10",
+        "per_nu": [
+          {
+            "nu": 1.0,
+            "mean_diff": -0.012682279712894068,
+            "sd_diff": 0.1877491420685955,
+            "frac_positive": 0.625,
+            "signflip_p": 0.7923207679232077
+          },
+          {
+            "nu": 1.5,
+            "mean_diff": -0.14415383521248956,
+            "sd_diff": 0.15407025354141954,
+            "frac_positive": 0.125,
+            "signflip_p": 0.00029997000299970003
+          },
+          {
+            "nu": 2.25,
+            "mean_diff": -0.11298526588915148,
+            "sd_diff": 0.12343402331167429,
+            "frac_positive": 0.1875,
+            "signflip_p": 0.0025997400259974
+          },
+          {
+            "nu": 3.375,
+            "mean_diff": -0.00040794947569581207,
+            "sd_diff": 0.04778480117189552,
+            "frac_positive": 0.5,
+            "signflip_p": 0.9709029097090291
+          },
+          {
+            "nu": 5.0625,
+            "mean_diff": -0.05581250126237296,
+            "sd_diff": 0.034893710367386775,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 7.5938,
+            "mean_diff": -0.1130446285563342,
+            "sd_diff": 0.029047643886302373,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 11.3907,
+            "mean_diff": -0.1267503143454518,
+            "sd_diff": 0.012661693499082529,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 17.0861,
+            "mean_diff": -0.01761958398834429,
+            "sd_diff": 0.01349960620669777,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 25.6291,
+            "mean_diff": -0.01381397593230566,
+            "sd_diff": 0.012853462631117233,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 38.4437,
+            "mean_diff": -0.022700111469102467,
+            "sd_diff": 0.016628307183807048,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          },
+          {
+            "nu": 57.6655,
+            "mean_diff": -0.015110973387797617,
+            "sd_diff": 0.010186167088368593,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 86.4982,
+            "mean_diff": -0.0014528514760359143,
+            "sd_diff": 0.0009632496033381239,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 129.7473,
+            "mean_diff": -2.6430963699568648e-06,
+            "sd_diff": 1.7515396083838264e-06,
+            "frac_positive": 0.0,
+            "signflip_p": 9.999000099990002e-05
+          },
+          {
+            "nu": 100.0,
+            "mean_diff": -7.027915474177642e-08,
+            "sd_diff": 4.657285699319079e-08,
+            "frac_positive": 0.0,
+            "signflip_p": 0.00029997000299970003
+          }
+        ],
+        "global_signed_mean_diff": -0.04546692743453575,
+        "global_signflip_p_on_seed_signed_means": 9.999000099990002e-05,
+        "mean_abs_diff_across_nu_and_seeds": 0.05889816720791219,
+        "nu1_mean_diff": -0.012682279712894068,
+        "nu1_signflip_p": 0.7923207679232077,
+        "nu1_frac_positive": 0.625
+      },
+      "per_seed_mean_abs_diff_snapshot": [
+        0.05392472321545181,
+        0.085725456688349,
+        0.04193582222652827,
+        0.10999622401976306,
+        0.05225325551721673,
+        0.07900622439033719,
+        0.052571785676697784,
+        0.05462486175242521,
+        0.06274295706913856,
+        0.07596155978883516,
+        0.04191832703656704,
+        0.05330670712199931,
+        0.06075119499695697,
+        0.057591560604871875,
+        0.1020532157724814,
+        0.041347635018687656
+      ],
+      "per_seed_mean_abs_diff_mean_tail10": [
+        0.05955609023214215,
+        0.08066944688445388,
+        0.042393158325043964,
+        0.10229755579535703,
+        0.04179142355496979,
+        0.05630414737355109,
+        0.06518679810896415,
+        0.059705032466269625,
+        0.04954281229954278,
+        0.07440927500250887,
+        0.04977528474168736,
+        0.04153259156985194,
+        0.06136521242699444,
+        0.04446121085799766,
+        0.08214182575062713,
+        0.031238809936633243
+      ]
+    },
+    "rate_check_snapshot": {
+      "mean_absdiff_hold50_minus_hold200": 0.004615710290940225,
+      "signflip_p": 0.38246175382461756,
+      "frac_seeds_gap_shrinks_with_longer_hold": 0.75
+    }
+  },
+  "runtime_s": 287.8,
+  "verification": {
+    "original_exp05_script_rerun_today": "plug-in capacities identical to exp12's (delta 0.0 for all 18 (L,tau) values)",
+    "original_exp04_script_rerun_today": "seed-7 deltas vs saved JSON identical to exp12's (up 0.1957, down 0.0411)",
+    "conclusion": "exp12's pipelines are faithful to the current code. The saved exp04/exp05 JSONs were produced on a different machine (night-tick host, /root/relam); coherent regimes (L=4pi, 8pi) reproduce the saved values exactly on this machine, chaotic regimes (L>=12pi, and exp04's L=16pi ramp) diverge by 0.01-0.27, consistent with platform floating-point differences amplified by chaos. git history shows no integrator numerics change since the saved runs (only snapshot/restore helpers added)."
+  }
+}
