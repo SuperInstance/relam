@@ -72,6 +72,10 @@ docs/THEORY.md    the channel framing, hypotheses H1–H5, estimator cards
 docs/ARCHITECTURE.md  module map + invariants
 docs/WHITESPACE.md    open problems, known traps, next directions
 ROADMAP.md        sequenced work plan
+RELAM-PROGRAMME.md  the standing research programme (2026-12-27):
+                  training technology, channel characterisation on real
+                  systems, return-direction instrumentation (relam audit);
+                  Phase B results in docs/PHASE-B-2026-12-27.md
 ```
 
 ## Run
